@@ -1,0 +1,82 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+    id 'com.google.gms.google-services'
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def flutterVersionCode = 36
+def flutterVersionName = '1.1.1'
+
+android {
+    namespace = "com.tacrotech.aigyanconnect"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+    buildToolsVersion = "34.0.0"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        // Application ID uniquely identifies the app on the Play Store and devices
+        applicationId = "com.tacrotech.aigyanconnect"
+        // Configure version and SDK requirements
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutterVersionCode
+        versionName = flutterVersionName
+        // Enable multidex support for apps with many methods
+        multiDexEnabled true
+        // Application description
+        resValue "string", "app_description", "AiGyan Connect - Your comprehensive educational platform for seamless learning and student engagement"
+    }
+
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword keystoreProperties['storePassword']
+        }
+    }
+
+    buildTypes {
+        debug {
+            versionNameSuffix "-debug"
+            debuggable true
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            debuggable false
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    // Google Play In-App Update library (Android 14 compatible)
+    implementation 'com.google.android.play:app-update:2.1.0'
+    // For Kotlin users also add the Kotlin extensions library for Play In-App Update
+    implementation 'com.google.android.play:app-update-ktx:2.1.0'
+    // Add dependency for enableEdgeToEdge
+    implementation "androidx.activity:activity-ktx:1.9.0"
+}

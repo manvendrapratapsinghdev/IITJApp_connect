@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext traffic for debugging -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <!-- Trust system certificates -->
+            <certificates src="system" />
+            <!-- Trust user-added certificates (important for ngrok) -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    <!-- Allow specific domains without security checks -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Exact host match -->
+        <domain includeSubdomains="true">aigyanconnect.duckdns.org</domain>
+        <!-- DuckDNS wildcard for all subdomains -->
+        <domain includeSubdomains="true">duckdns.org</domain>
+        <!-- Development domains -->
+        <domain includeSubdomains="true">ngrok-free.app</domain>
+        <domain includeSubdomains="true">ngrok.io</domain>
+        <domain includeSubdomains="true">ngrok.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
