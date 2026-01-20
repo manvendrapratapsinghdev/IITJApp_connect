@@ -19,9 +19,14 @@ flutter_*.png
 .idea/
 *.iml
 .vscode/
+.settings/
 
 # macOS
 .DS_Store
+
+# Gradle (root level)
+.gradle/
+local.properties
 
 # Android
 android/local.properties
