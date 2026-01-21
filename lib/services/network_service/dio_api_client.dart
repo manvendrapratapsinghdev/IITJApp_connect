@@ -215,6 +215,8 @@ class DioApiClient {
     return InterceptorsWrapper(
       onResponse: (response, handler) async {
         try {
+          
+          
           Map<String, dynamic>? data;
           
           // Handle different response data types
@@ -230,8 +232,20 @@ class DioApiClient {
           }
           
           if (data != null && data['logout_required'] == true && !_isLoggingOut) {
+            // Skip logout check for device token endpoint
+          final requestPath = response.requestOptions.path;
+          if (requestPath.contains('/device-token')) {
+            debugPrint('⏭️ [LogoutInterceptor] Skipping logout check for device-token endpoint');
+            handler.next(response);
+            return;
+          }
             // Set flag to prevent duplicate logout attempts
             _isLoggingOut = true;
+            
+            // Clear all session data
+            await SessionManager.instance.clearSession();
+            await ApiCacheConfigs.clearAllCache();
+            await DeviceTokenService.instance.clearToken();
             
             // Get context from global navigator key
             final context = MyApp.navigatorKey.currentContext;
@@ -243,34 +257,39 @@ class DioApiClient {
                 title: 'Session Expired',
                 message: 'Your session has expired. Please log in again.',
                 type: 'error',
-                displayDuration: const Duration(seconds: 2),
+                displayDuration: const Duration(seconds: 4),
               );
             }
             
-            // Clear all session data
-            await SessionManager.instance.clearSession();
-            await ApiCacheConfigs.clearAllCache();
-            await DeviceTokenService.instance.clearToken();
+            // Navigate to login screen
+            final navigatorKey = MyApp.navigatorKey;
+            if (navigatorKey.currentState != null) {
+              navigatorKey.currentState!.pushNamedAndRemoveUntil(
+                '/login',
+                (route) => false,
+              );
+            }
             
-            // Navigate to login screen after brief delay to show notification
-            Future.delayed(const Duration(seconds: 1), () {
-              final navigatorKey = MyApp.navigatorKey;
-              if (navigatorKey.currentState != null) {
-                navigatorKey.currentState!.pushNamedAndRemoveUntil(
-                  '/login',
-                  (route) => false,
-                );
-              }
-              // Reset flag after navigation
-              _isLoggingOut = false;
-            });
+            // Reset flag after navigation
+            _isLoggingOut = false;
+            
+            // Reject the response to prevent it from showing as success
+            handler.reject(
+              DioException(
+                requestOptions: response.requestOptions,
+                response: response,
+                type: DioExceptionType.badResponse,
+                error: 'Session expired',
+              ),
+            );
+            return;
           }
         } catch (_) {
           // Reset flag on error
           _isLoggingOut = false;
         }
         
-        // Always continue with the response
+        // Continue with the response
         handler.next(response);
       },
     );

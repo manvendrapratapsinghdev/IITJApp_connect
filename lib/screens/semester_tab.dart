@@ -59,18 +59,18 @@ class _SemesterTabState extends State<SemesterTab>
           _errorMessage = e.toString();
         });
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(_errorMessage ?? 'An unexpected error occurred'),
-            backgroundColor: AppColors.error,
-            duration: const Duration(seconds: 4),
-            action: SnackBarAction(
-              label: 'Retry',
-              onPressed: fetchData,
-              textColor: AppColors.text,
-            ),
-          ),
-        );
+        // ScaffoldMessenger.of(context).showSnackBar(
+        //   SnackBar(
+        //     content: Text(_errorMessage ?? 'An unexpected error occurred'),
+        //     backgroundColor: AppColors.error,
+        //     duration: const Duration(seconds: 4),
+        //     action: SnackBarAction(
+        //       label: 'Retry',
+        //       onPressed: fetchData,
+        //       textColor: AppColors.text,
+        //     ),
+        //   ),
+        // );
       }
     }
   }

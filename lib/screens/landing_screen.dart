@@ -55,6 +55,9 @@ class _LandingScreenState extends State<LandingScreen>
       // Just update the token for the current user if needed
       final token = SessionManager.instance.authToken;
       if (token != null) {
+        // Add delay to ensure session is fully saved after login
+        await Future.delayed(const Duration(seconds: 7));
+        
         await DeviceTokenService.instance.updateTokenForUser();
         debugPrint('✅ Device token updated for logged-in user');
       }
