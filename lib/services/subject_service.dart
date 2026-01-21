@@ -12,7 +12,7 @@ class SubjectService {
   Future<List<Map<String, dynamic>>> getSubjects({bool isForce = false}) async {
     try {
       final response = await DioApiClient.instance.get(
-        '/api/semester/subjects',
+        ApiConstants.baseUrl + ApiConstants.subjectsEndpoint,
         cacheOptions:
             isForce ? ApiCacheConfigs.longTermForce : ApiCacheConfigs.longTerm,
       );

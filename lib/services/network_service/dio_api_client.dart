@@ -3,6 +3,9 @@ import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter/material.dart';
 import '../../constants/api_constants.dart';
+import '../../main.dart';
+import '../notification_manager.dart';
+import '../Session/device_token_service.dart';
 import '../Session/session_manager.dart';
 import 'dio_api_error_handler.dart';
 import 'simple_cache.dart';
@@ -13,9 +16,9 @@ class DioApiClient {
   static DioApiClient get instance => _instance ??= DioApiClient._();
 
   late final Dio _dio;
+  static bool _isLoggingOut = false;
 
   DioApiClient._() {
-    debugPrint('🟢 [DioApiClient] Initializing DioApiClient');
     _initializeDio();
   }
 
@@ -25,6 +28,7 @@ class DioApiClient {
     // Add interceptors in order
     _dio.interceptors.addAll([
       _createHeaderInterceptor(),
+      _createLogoutRequiredInterceptor(),
       DioApiErrorHandler.instance.createErrorInterceptor(),
       _createLogInterceptor(),
     ]);
@@ -204,6 +208,72 @@ class DioApiClient {
     debugPrint(
         '🟢 [DioApiClient] Request userData: ${SessionManager.instance.authToken}');
     return headers;
+  }
+
+  /// Create interceptor to handle logout_required flag from API
+  InterceptorsWrapper _createLogoutRequiredInterceptor() {
+    return InterceptorsWrapper(
+      onResponse: (response, handler) async {
+        try {
+          Map<String, dynamic>? data;
+          
+          // Handle different response data types
+          if (response.data is Map<String, dynamic>) {
+            data = response.data as Map<String, dynamic>;
+          } else if (response.data is String) {
+            // Try to parse JSON string
+            try {
+              data = jsonDecode(response.data as String) as Map<String, dynamic>;
+            } catch (_) {
+              // Ignore parse errors
+            }
+          }
+          
+          if (data != null && data['logout_required'] == true && !_isLoggingOut) {
+            // Set flag to prevent duplicate logout attempts
+            _isLoggingOut = true;
+            
+            // Get context from global navigator key
+            final context = MyApp.navigatorKey.currentContext;
+            
+            // Show error notification to user
+            if (context != null) {
+              NotificationManager.instance.show(
+                context: context,
+                title: 'Session Expired',
+                message: 'Your session has expired. Please log in again.',
+                type: 'error',
+                displayDuration: const Duration(seconds: 2),
+              );
+            }
+            
+            // Clear all session data
+            await SessionManager.instance.clearSession();
+            await ApiCacheConfigs.clearAllCache();
+            await DeviceTokenService.instance.clearToken();
+            
+            // Navigate to login screen after brief delay to show notification
+            Future.delayed(const Duration(seconds: 1), () {
+              final navigatorKey = MyApp.navigatorKey;
+              if (navigatorKey.currentState != null) {
+                navigatorKey.currentState!.pushNamedAndRemoveUntil(
+                  '/login',
+                  (route) => false,
+                );
+              }
+              // Reset flag after navigation
+              _isLoggingOut = false;
+            });
+          }
+        } catch (_) {
+          // Reset flag on error
+          _isLoggingOut = false;
+        }
+        
+        // Always continue with the response
+        handler.next(response);
+      },
+    );
   }
 
   /// Create header interceptor to add dynamic headers

@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const bool isLive = true;
+  static const bool isLive = false;
   static const String serverUrl = "https://aigyan.live";
   static const String ngrokUrl = "https://schedular-lennox-nonpermissible.ngrok-free.dev";
   // Base URL - Use ngrok URL with no TLS verification for debugging
@@ -30,10 +30,10 @@ class ApiConstants {
 
   // Academic Endpoints
   static const String schedulesEndpoint = '/api/semester/schedules';
-  static const String subjectsEndpoint = '/api/semester/subjects';
+  static const String subjectsEndpoint = '/api/semester/subjects?semester=3';
   static String subjectDetailsEndpoint(String id) =>
       '/api/semester/subjects/$id';
-  static const String weekendClassesEndpoint = '/api/admin/class-status';
+  static const String weekendClassesEndpoint = '/api/admin/class-status?semester=3';
 
   // Stream Post Management Endpoints
   static String deletePostEndpoint(int postId) => '/api/stream/posts/$postId';
