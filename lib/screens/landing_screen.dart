@@ -5,7 +5,6 @@ import '../constants/theme.dart';
 import '../constants/navigation_constants.dart';
 import 'stream_tab.dart';
 import 'semester_tab.dart';
-import 'faculty_screen.dart';
 import 'network_tab.dart';
 import 'profile_tab.dart';
 import 'weekend_classes_screen.dart';
@@ -182,7 +181,6 @@ class _LandingScreenState extends State<LandingScreen>
   List<Widget> get _tabs => <Widget>[
         StreamTab(),
         SemesterTab(),
-        const FacultyScreen(),
         const WeekendClassesScreen(),
         ScheduleListPage(),
         NetworkTab(),
@@ -283,15 +281,6 @@ class _LandingScreenState extends State<LandingScreen>
                         size: NavigationConstants.iconSizeActive, 
                         color: AppColors.accent),
                     label: 'Trimester',
-                  ),
-                  BottomNavigationBarItem(
-                    icon: Icon(Icons.badge_outlined, 
-                        color: AppColors.text, 
-                        size: NavigationConstants.iconSizeDefault),
-                    activeIcon: Icon(Icons.badge,
-                        size: NavigationConstants.iconSizeActive, 
-                        color: AppColors.accent),
-                    label: 'Faculty',
                   ),
                   BottomNavigationBarItem(
                     icon: Icon(Icons.schedule, 

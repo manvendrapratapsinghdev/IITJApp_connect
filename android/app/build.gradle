@@ -12,8 +12,8 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
-def flutterVersionCode = 36
-def flutterVersionName = '1.1.1'
+def flutterVersionCode = 40
+def flutterVersionName = '1.0.1'
 
 android {
     namespace = "com.tacrotech.aigyanconnect"

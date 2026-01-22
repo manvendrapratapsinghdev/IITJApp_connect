@@ -2,7 +2,7 @@ name: student
 description: "AIGyanConnect"
 publish_to: 'none'
 
-version: 1.0.1+19  # versionName: 1.0.1, versionCode: 19
+version: 1.0.1+40  # versionName: 1.0.1, versionCode: 40
 
 environment:
   sdk: ^3.6.0

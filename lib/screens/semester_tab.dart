@@ -3,6 +3,7 @@ import 'package:student/services/subject_service.dart';
 import '../constants/spacing.dart';
 import '../constants/theme.dart';
 import 'subject_detail_screen.dart';
+import 'faculty_screen.dart';
 
 class SemesterTab extends StatefulWidget {
   final String? userToken;
@@ -99,6 +100,77 @@ class _SemesterTabState extends State<SemesterTab>
     }
 
     return faculty.toString();
+  }
+
+  Widget _buildFacultySectionCard() {
+    return Card(
+      color: AppColors.card,
+      elevation: AppSpacing.cardElevation,
+      shadowColor: AppColors.text.withOpacity(0.3),
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.cardBorderRadius),
+        side: BorderSide(
+          color: AppColors.accent.withOpacity(0.5),
+          width: 2,
+        ),
+      ),
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const FacultyScreen(),
+            ),
+          );
+        },
+        borderRadius: BorderRadius.circular(AppSpacing.cardBorderRadius),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.cardInternalPadding),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.accent.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.badge,
+                  color: AppColors.accent,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'All Faculty',
+                      style: AppTextStyles.subheading.copyWith(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'View faculty members and their details',
+                      style: AppTextStyles.body,
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios,
+                color: AppColors.accent,
+                size: 20,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildSubjectCard(Map<String, dynamic> subject) {
@@ -207,6 +279,16 @@ class _SemesterTabState extends State<SemesterTab>
                 )
               else
                 ...subjects.map(_buildSubjectCard),
+              const SizedBox(height: AppSpacing.sectionSpacing),
+              Text(
+                'Faculty',
+                style: AppTextStyles.heading.copyWith(
+                  fontSize: 24,
+                  color: AppColors.accent,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sectionSpacing),
+              _buildFacultySectionCard(),
             ],
           ),
         ),

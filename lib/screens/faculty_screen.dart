@@ -250,7 +250,14 @@ class _FacultyScreenState extends State<FacultyScreen>
     super.build(context);
     return Scaffold(
       backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: Text('Faculty', style: AppTextStyles.heading),
+        backgroundColor: AppColors.header,
+        foregroundColor: AppColors.text,
+        elevation: AppSpacing.headerElevation,
+      ),
       body: SafeArea(
+        top: false, // Let AppBar handle top safe area
         child: _isLoading
             ? const Center(
                 child: CircularProgressIndicator(strokeWidth: 3),

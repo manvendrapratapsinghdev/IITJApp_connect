@@ -1,5 +1,5 @@
 class ApiConstants {
-  static const bool isLive = false;
+  static const bool isLive = true;
   static const String serverUrl = "https://aigyan.live";
   static const String ngrokUrl = "https://schedular-lennox-nonpermissible.ngrok-free.dev";
   // Base URL - Use ngrok URL with no TLS verification for debugging
