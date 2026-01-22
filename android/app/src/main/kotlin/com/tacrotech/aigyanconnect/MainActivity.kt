@@ -1,12 +1,13 @@
 package com.tacrotech.aigyanconnect
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import androidx.core.view.WindowCompat
 import io.flutter.embedding.android.FlutterFragmentActivity
 
 class MainActivity: FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Enable edge-to-edge using the non-deprecated API
+        WindowCompat.setDecorFitsSystemWindows(window, false)
     }
 }
